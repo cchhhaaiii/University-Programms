@@ -1,31 +1,39 @@
-#include<iostream>
+#include <iostream>
+#include<string> 
 using namespace std;
 
-int main (){
-    int arr[3][3];
-    bool identity = true;
-    cout<<"Enter the elements of the matrix";
-    for (int i = 0; i<3; i++){
-        for (int j = 0; j<3; j++){
-            cin>>arr[i][j];
-        }
+class Employee {
+    private:
+    int eid;
+    string name;
+    string desig;
+    public:
+    Employee(int id, const string& n, const string& d): eid(id), name(n), desig(d){}
+    void displayE(){
+        cout<<eid;
+        cout<<name;
+        cout<<desig;
     }
-    for (int i = 0; i<3; i++){
-        for (int j=0; j<3; j++){
-            if (i==j && arr[i][j] != 1){
-                identity = false;
-            }
-            if (i!=j && arr[i][j] != 0){
-                identity = false;
-            }
-        }
+};
+
+class Scientist : public Employee{
+    private:
+    int journals, conferences;
+    public:
+    Scientist(int id, const string& n, const string& d, int j, int c): Employee(id, n, d), journals (j), conferences (c){}
+    int total () const {
+        return journals+conferences;
     }
-    if(identity){
-        cout<<"The matrix is an Identity Matrix";
+    void display(){
+        displayE();
+        cout<<journals;
+        cout<<conferences;
     }
-    else {
-        cout<<"The matrix is not an identity matrix";
-    }
+};
+
+int main(){
+    Scientist scientist (101, "Riya", "Manager", 7, 8);
+    scientist.display();
 
     return 0;
 }
