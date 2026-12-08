@@ -14,13 +14,6 @@ double volume(double r, double h)
 {
     return PI * r * r * h;
 }
-
-// Volume of cuboid
-double volume(double l, double b, double h)
-{
-    return l * b * h;
-}
-
 int main()
 {
     double r, h, l, b;
